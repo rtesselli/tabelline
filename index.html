@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Tabelline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <h1>Le <span class="rainbow">Tabelline</span></h1>
+      <p class="sub">Scopriamo insieme cosa vuol dire moltiplicare!</p>
+    </header>
+
+    <section class="head-grid">
+      <div class="card controls">
+        <div class="picker">
+          <span class="lbl">Tabellina del</span>
+          <div id="pickA" class="nums nums-a" role="group" aria-label="Scegli la tabellina"></div>
+        </div>
+        <div class="picker">
+          <span class="lbl">Quante volte?</span>
+          <div id="pickB" class="nums nums-b" role="group" aria-label="Scegli quante volte"></div>
+        </div>
+      </div>
+
+      <div class="card equation">
+        <div class="eq" aria-live="polite">
+          <span id="eqA" class="fa">2</span>
+          <span class="op">×</span>
+          <span id="eqB" class="fb">3</span>
+          <span class="op">=</span>
+          <span id="res" class="res">?</span>
+        </div>
+        <p id="phrase" class="phrase"></p>
+        <button id="speak" class="btn alt small" type="button">🔊 Ascolta</button>
+      </div>
+    </section>
+
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Modi di vedere la moltiplicazione"></nav>
+
+    <section class="main-grid">
+      <div class="card stage">
+        <div id="emojis" class="emojis" role="group" aria-label="Scegli l'oggetto"></div>
+        <p id="explain" class="explain" aria-live="polite"></p>
+        <div id="viz" class="viz"></div>
+        <div id="sum" class="sum" aria-label="Addizione ripetuta"></div>
+        <div class="player">
+          <button id="btnStep" class="btn" type="button">▶ Un passo</button>
+          <button id="btnPlay" class="btn alt" type="button">✨ Animazione</button>
+          <button id="btnAll" class="btn alt" type="button">⏭ Mostra tutto</button>
+          <button id="btnRotate" class="btn alt" type="button" hidden>🔄 Gira</button>
+        </div>
+      </div>
+
+      <aside class="card side">
+        <h2>Tabellina del <span id="listA" class="fa">2</span></h2>
+        <ol id="tlist" class="tlist"></ol>
+      </aside>
+    </section>
+
+    <footer class="foot">Tocca i numeri per cambiare moltiplicazione 👆</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
