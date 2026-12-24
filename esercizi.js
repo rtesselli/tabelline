@@ -404,6 +404,7 @@ function finish() {
   const score = G.results.filter(Boolean).length;
   const tier = tierFor(score);
   if (tier) addTrophy(G.game, tier.id);
+  trackCompleted(G.game);
 
   const records = Store.get('records', {});
   const newRecord = G.bestStreak > (records[G.game] || 0);
@@ -424,6 +425,14 @@ function finish() {
   }
   show('result');
   if (settings.audio && canSpeak) say($('resTitle').textContent + (tier ? ` Trofeo ${TIER_TEXT[tier.id]}!` : ' Riprova!'));
+}
+
+// Statistica anonima su GoatCounter: quale gioco è stato completato.
+// Se lo script non è caricato (es. ad-blocker o pagina aperta in locale) non fa nulla.
+function trackCompleted(game) {
+  if (!window.goatcounter || !window.goatcounter.count) return;
+  const g = GAMES.find((x) => x.id === game);
+  window.goatcounter.count({ path: `esercizio-completato-${game}`, title: g ? g.name : game, event: true });
 }
 
 function confetti() {
