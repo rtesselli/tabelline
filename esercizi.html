@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esercizi - Le Tabelline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap narrow">
+    <header class="top">
+      <nav class="pagenav" aria-label="Pagine">
+        <a href="index.html">📖 Impara</a>
+        <a href="esercizi.html" aria-current="page">🎮 Esercizi</a>
+        <a href="progressi.html">🗺️ Progressi</a>
+      </nav>
+      <h1>Le <span class="rainbow">Tabelline</span></h1>
+      <p class="sub">Allenati e vinci i trofei!</p>
+    </header>
+
+    <!-- ===== Menu ===== -->
+    <section id="menu">
+      <div id="tablesCard" class="card">
+        <h2 class="h2">Quali tabelline conosci?</h2>
+        <p id="tablesHint" class="hint">Tocca i numeri delle tabelline che hai già imparato.</p>
+        <div id="pickTables" class="nums nums-a" role="group" aria-label="Tabelline che conosci"></div>
+        <div class="row-btns">
+          <button id="allTables" class="btn alt small" type="button">Tutte</button>
+          <button id="noTables" class="btn alt small" type="button">Nessuna</button>
+        </div>
+      </div>
+
+      <div class="card options">
+        <div class="opt">
+          <span class="lbl">Tempo per rispondere</span>
+          <div id="pickSpeed" class="seg" role="group" aria-label="Tempo per rispondere">
+            <button type="button" data-speed="calmo">🐢 Con calma</button>
+            <button type="button" data-speed="normale">🐇 Normale</button>
+            <button type="button" data-speed="veloce">🚀 Veloce</button>
+          </div>
+        </div>
+        <div class="opt toggles">
+          <label class="switch"><input id="optAudio" type="checkbox"><span></span> 🔊 Leggi le domande ad alta voce</label>
+          <label class="switch"><input id="optZero" type="checkbox"><span></span> 0️⃣ Usa anche lo zero</label>
+        </div>
+      </div>
+
+      <h2 class="h2 center">Scegli un gioco</h2>
+      <div id="gameList" class="games"></div>
+    </section>
+
+    <!-- ===== Gioco ===== -->
+    <section id="game" hidden>
+      <div class="card play">
+        <div class="play-top">
+          <button id="quit" class="btn alt small" type="button" aria-label="Torna al menu">✖</button>
+          <div id="dots" class="dots" aria-label="Risposte date"></div>
+          <button id="audioToggle" class="btn alt small" type="button" aria-pressed="true" aria-label="Voce">🔊</button>
+        </div>
+        <div class="play-info">
+          <span id="qnum"></span>
+          <span id="streak" class="streak"></span>
+        </div>
+        <div id="timer" class="timer"><div id="timerBar"></div></div>
+
+        <div id="question" class="question" aria-live="polite"></div>
+
+        <div id="answerKeypad" class="answer">
+          <div id="keypad" class="keypad"></div>
+        </div>
+        <div id="answerVF" class="answer vf" hidden>
+          <button id="btnTrue" class="vfbtn true" type="button">✅ Vero</button>
+          <button id="btnFalse" class="vfbtn false" type="button">❌ Falso</button>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="assertive" hidden></div>
+      </div>
+    </section>
+
+    <!-- ===== Risultato ===== -->
+    <section id="result" hidden>
+      <div class="card result">
+        <div id="resTrophy"></div>
+        <h2 id="resTitle" class="h2"></h2>
+        <p id="resText" class="hint big"></p>
+        <div class="row-btns">
+          <button id="again" class="btn" type="button">🔁 Gioca ancora</button>
+          <button id="toMenu" class="btn alt" type="button">🏠 Altri giochi</button>
+          <a class="btn alt" href="progressi.html">🗺️ I miei progressi</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <script src="common.js"></script>
+  <script src="esercizi.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progressi - Le Tabelline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap narrow">
+    <header class="top">
+      <nav class="pagenav" aria-label="Pagine">
+        <a href="index.html">📖 Impara</a>
+        <a href="esercizi.html">🎮 Esercizi</a>
+        <a href="progressi.html" aria-current="page">🗺️ Progressi</a>
+      </nav>
+      <h1>I miei <span class="rainbow">progressi</span></h1>
+      <p id="summary" class="sub"></p>
+    </header>
+
+    <section class="card">
+      <h2 class="h2">La mappa delle tabelline</h2>
+      <p class="hint">Ogni quadretto è una moltiplicazione. Si colora man mano che giochi!</p>
+      <div id="map" class="ptable pmap"></div>
+      <div class="map-legend">
+        <span><i class="lv-nuova"></i> Da scoprire</span>
+        <span><i class="lv-ripassa"></i> Da ripassare</span>
+        <span><i class="lv-quasi"></i> Quasi fatta</span>
+        <span><i class="lv-imparata"></i> Imparata!</span>
+      </div>
+      <p id="detail" class="hint big center" aria-live="polite">Tocca un quadretto per vedere come va.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="h2">Tabellina per tabellina</h2>
+      <div id="bars" class="bars"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="h2">I miei trofei</h2>
+      <div id="album" class="album"></div>
+    </section>
+
+    <p class="center"><button id="reset" class="btn alt small" type="button">🗑️ Cancella tutti i progressi</button></p>
+  </div>
+  <script src="common.js"></script>
+  <script src="progressi.js"></script>
+</body>
+</html>

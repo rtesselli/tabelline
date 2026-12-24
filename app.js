@@ -53,14 +53,7 @@ function buildTabs() {
     btn.addEventListener('click', () => {
       S.mode = m.id;
       S.rotated = false;
-      // Permette link diretti, es. index.html?a=4&b=3&modo=salti
-const params = new URLSearchParams(location.search);
-const clamp = (v, d) => (Number.isInteger(+v) && +v >= 1 && +v <= 10 ? +v : d);
-S.a = clamp(params.get('a'), S.a);
-S.b = clamp(params.get('b'), S.b);
-if (MODES.some((m) => m.id === params.get('modo'))) S.mode = params.get('modo');
-
-refresh(true);
+      refresh(true);
     });
     box.appendChild(btn);
   }
@@ -94,14 +87,7 @@ function select(a, b) {
   S.a = a;
   S.b = b;
   S.rotated = false;
-  // Permette link diretti, es. index.html?a=4&b=3&modo=salti
-const params = new URLSearchParams(location.search);
-const clamp = (v, d) => (Number.isInteger(+v) && +v >= 1 && +v <= 10 ? +v : d);
-S.a = clamp(params.get('a'), S.a);
-S.b = clamp(params.get('b'), S.b);
-if (MODES.some((m) => m.id === params.get('modo'))) S.mode = params.get('modo');
-
-refresh(true);
+  refresh(true);
 }
 
 function refresh(animate) {
