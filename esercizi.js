@@ -397,7 +397,7 @@ function quit() {
 
 /* ================= Fine partita ================= */
 
-const TIER_TEXT = { bronzo: 'di bronzo', argento: 'd\'argento', oro: 'd\'oro', platino: 'di platino' };
+const TIER_TEXT = { bronzo: 'di bronzo', argento: 'd\'argento', oro: 'd\'oro', platino: 'arcobaleno' };
 
 function finish() {
   G.phase = 'done';

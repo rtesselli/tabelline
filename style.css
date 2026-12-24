@@ -361,7 +361,12 @@ section.card + section.card { margin-top: 16px; }
 #resTrophy.platino .trophy { animation: trophy-in .9s cubic-bezier(.34, 1.56, .64, 1), shimmer 2s ease-in-out 1s infinite; }
 #resTrophy.nowin .trophy { opacity: .6; }
 @keyframes trophy-in { 0% { transform: scale(.2) rotate(-20deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
-@keyframes shimmer { 0%, 100% { filter: drop-shadow(0 0 6px #99e9f2); } 50% { filter: drop-shadow(0 0 18px #66d9e8); } }
+@keyframes shimmer {
+  0%, 100% { filter: drop-shadow(0 0 8px #ff8787); }
+  25% { filter: drop-shadow(0 0 16px #ffd43b); }
+  50% { filter: drop-shadow(0 0 16px #69db7c); }
+  75% { filter: drop-shadow(0 0 16px #74c0fc); }
+}
 
 .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
 .confetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation: fall linear forwards; }

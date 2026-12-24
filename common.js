@@ -31,7 +31,9 @@ const TIERS = [
   { id: 'bronzo', min: 7, name: 'Bronzo', c1: '#e8a165', c2: '#a0522d' },
   { id: 'argento', min: 8, name: 'Argento', c1: '#f1f3f5', c2: '#909aa5' },
   { id: 'oro', min: 9, name: 'Oro', c1: '#ffe066', c2: '#e0a100' },
-  { id: 'platino', min: 10, name: 'Platino', c1: '#e3fafc', c2: '#7fb8d4' },
+  // L'id resta 'platino' per non perdere i trofei già salvati nel browser
+  { id: 'platino', min: 10, name: 'Arcobaleno', c1: '#ff6b6b', c2: '#7048e8',
+    stops: ['#ff6b6b', '#ffa94d', '#ffe066', '#69db7c', '#4dabf7', '#748ffc', '#da77f2'] },
 ];
 
 const tierFor = (score) => [...TIERS].reverse().find((t) => score >= t.min) || null;
@@ -86,13 +88,15 @@ function trophySVG(tier, size = 140) {
   const c1 = tier ? tier.c1 : '#e9ecef';
   const c2 = tier ? tier.c2 : '#ced4da';
   const id = 'g' + Math.random().toString(36).slice(2, 8);
+  const colors = tier && tier.stops ? tier.stops : [c1, c2];
+  const stops = colors.map((c, i) => `<stop offset="${i / (colors.length - 1)}" stop-color="${c}"/>`).join('');
   const shine = tier && tier.id === 'platino'
     ? `<path d="M44 22 L50 34 L44 46" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
        <circle cx="78" cy="30" r="3" fill="#fff"/><circle cx="30" cy="62" r="2.5" fill="#fff"/>`
     : '';
   return `<svg class="trophy" width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
     <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+      ${stops}</linearGradient></defs>
     <path d="M30 22 H14 a4 4 0 0 0 -4 4 c0 18 10 28 24 30" fill="none" stroke="${c2}" stroke-width="7" stroke-linecap="round"/>
     <path d="M90 22 H106 a4 4 0 0 1 4 4 c0 18 -10 28 -24 30" fill="none" stroke="${c2}" stroke-width="7" stroke-linecap="round"/>
     <path d="M28 14 H92 V40 C92 62 78 76 60 76 C42 76 28 62 28 40 Z" fill="url(#${id})" stroke="${c2}" stroke-width="3"/>
